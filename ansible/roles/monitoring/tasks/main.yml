@@ -1,0 +1,37 @@
+---
+- name: Create monitoring directory
+  file:
+    path: /opt/monitoring
+    state: directory
+    mode: '0755'
+
+- name: Copy monitoring configuration files
+  copy:
+    src: "{{ item }}"
+    dest: /opt/monitoring/
+  with_items:
+    - docker-compose.yml
+    - prometheus
+    - grafana
+    - nginx
+    - certs
+    - blackbox
+
+- name: Create dashboards directory
+  file:
+    path: /opt/monitoring/grafana/dashboards
+    state: directory
+    mode: '0755'
+
+
+- name: Fix permissions for Grafana and Prometheus
+  file:
+    path: /opt/monitoring
+    state: directory
+    recurse: yes
+    mode: '0777'
+
+- name: Start Docker Compose stack
+  command: docker compose up -d
+  args:
+    chdir: /opt/monitoring
