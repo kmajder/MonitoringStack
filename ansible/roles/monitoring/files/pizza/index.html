@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Calculator</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9; }
+        .container { background: white; padding: 30px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input { padding: 10px; font-size: 16px; width: 120px; text-align: center; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #ff9800; border: none; color: white; border-radius: 5px; margin-top: 15px; }
+        button:hover { background: #e68a00; }
+        h1 { color: #333; margin-top: 0; }
+        .result { font-size: 24px; font-weight: bold; margin-top: 25px; color: #d32f2f; }
+        .footer { margin-top: 40px; font-size: 12px; color: #777; }
+        a { color: #ff9800; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍕 Pizza Area Calculator</h1>
+    <p>Enter the pizza diameter in centimeters:</p>
+    <input type="number" id="diameter" value="32" min="1"> cm
+    <br>
+    <button onclick="calculateArea()">Calculate Area</button>
+    <div class="result" id="result">Area: 804.25 cm²</div>
+</div>
+
+<div class="footer">
+    Monitored by <strong>Prometheus & Blackbox</strong>.<br>
+</div>
+
+<script>
+    function calculateArea() {
+        const diameter = document.getElementById('diameter').value;
+        if(diameter > 0) {
+            const radius = diameter / 2;
+            const area = Math.PI * radius * radius;
+            document.getElementById('result').innerText = `Area: ${area.toFixed(2)} cm²`;
+        } else {
+            document.getElementById('result').innerText = "Please enter a valid diameter!";
+        }
+    }
+</script>
+
+</body>
+</html>

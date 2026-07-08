@@ -68,9 +68,9 @@ With the EC2 instance up and running, use Ansible to install Docker and start th
 
 Once Ansible finishes, everything is accessible via the EC2 instance's IP:
 
+- **Pizza Calculator (Main page)**: `http://<INSTANCE_IP>` or `https://<INSTANCE_IP>`
+
 - **Grafana**: `http://<INSTANCE_IP>:3000`
   * Login: `admin`
   * Password: `admin`
   * Dashboards for Nginx and Blackbox are already provisioned.
-- **Prometheus**: `http://<INSTANCE_IP>:9090`
-- **Nginx (Main page)**: `http://<INSTANCE_IP>` or `https://<INSTANCE_IP>`

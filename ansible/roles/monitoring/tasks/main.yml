@@ -16,6 +16,7 @@
     - nginx
     - certs
     - blackbox
+    - pizza
 
 - name: Create dashboards directory
   file:
